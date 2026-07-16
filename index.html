@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panther Housing Partners</title>
+<meta name="description" content="Panther Housing Partners develops new construction waterfront homes in South Florida. Current projects in Boca Islands: 252 SW 14th Place and 1175 SW 4th Avenue.">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#1b1b1b; color:#f4f4f2; font-family:'Poppins',sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { opacity:.75; }
+  img { max-width:100%; }
+
+  /* ===== Video intro ===== */
+  @keyframes introPulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
+  #intro { position:fixed; inset:0; z-index:100; background:#282828; opacity:1; transition:opacity 1.2s ease; }
+  #intro.fading { opacity:0; }
+  #intro video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #intro button {
+    position:absolute; right:48px; bottom:44px; background:none;
+    border:1px solid rgba(244,244,242,.5); color:#f4f4f2;
+    font-family:'Poppins',sans-serif; font-size:12px; letter-spacing:4px;
+    padding:12px 28px; cursor:pointer; animation:introPulse 3s ease-in-out infinite;
+  }
+
+  /* ===== Nav ===== */
+  header { display:flex; align-items:center; justify-content:space-between; padding:28px 64px; }
+  header img { height:64px; }
+  header nav { display:flex; gap:44px; align-items:center; font-size:13px; letter-spacing:3px; color:#cfcfcd; }
+  header nav .btn { border:1px solid #5a5a58; padding:10px 22px; }
+
+  /* ===== Hero ===== */
+  .hero { position:relative; height:680px; }
+  .hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hero .shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(27,27,27,.55) 0%, rgba(27,27,27,.15) 45%, rgba(27,27,27,.85) 100%); }
+  .hero .caption { position:absolute; left:64px; bottom:64px; right:64px; display:flex; align-items:flex-end; justify-content:space-between; gap:40px; }
+  .hero h1 { margin:0; font-weight:200; font-size:52px; letter-spacing:10px; line-height:1.25; max-width:860px; }
+  .hero .region { font-size:13px; letter-spacing:3px; color:#cfcfcd; white-space:nowrap; padding-bottom:10px; }
+
+  /* ===== About ===== */
+  .about { display:grid; grid-template-columns:1fr 1.4fr; gap:80px; padding:110px 64px; border-bottom:1px solid #333; }
+  .about .label { font-size:13px; letter-spacing:4px; color:#8a8a88; }
+  .about .lede { margin:0; font-weight:300; font-size:26px; line-height:1.7; color:#e8e8e6; }
+  .about .sub { margin:28px 0 0; font-weight:300; font-size:16px; line-height:1.9; color:#9a9a98; }
+  .about .sub a { color:#e8e8e6; border-bottom:1px solid #5a5a58; }
+
+  /* ===== Projects ===== */
+  .projects { padding:100px 64px; }
+  .projects .head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:56px; }
+  .projects h2 { margin:0; font-weight:200; font-size:34px; letter-spacing:8px; }
+  .projects .head .tag { font-size:13px; letter-spacing:3px; color:#8a8a88; }
+  .projects .grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .card { display:flex; flex-direction:column; gap:24px; }
+  .card > img { width:100%; height:420px; object-fit:cover; background:#242424; }
+  .card .row { display:flex; justify-content:space-between; align-items:baseline; gap:20px; }
+  .card h3 { margin:0; font-weight:300; font-size:22px; letter-spacing:4px; }
+  .card .status { font-size:12px; letter-spacing:3px; color:#8a8a88; }
+  .card p { margin:0; font-weight:300; font-size:15px; line-height:1.8; color:#9a9a98; }
+  .card .inquire { font-size:13px; letter-spacing:3px; color:#f4f4f2; border-bottom:1px solid #5a5a58; align-self:flex-start; padding-bottom:4px; }
+  .projects .legal { margin:56px 0 0; font-size:12px; line-height:1.8; color:#6a6a68; font-style:italic; max-width:900px; }
+
+  /* ===== Contact ===== */
+  .contact { background:#141414; padding:100px 64px; text-align:center; }
+  .contact h2 { margin:0 0 20px; font-weight:200; font-size:30px; letter-spacing:8px; }
+  .contact p { margin:0 0 36px; font-weight:300; font-size:15px; color:#9a9a98; letter-spacing:1px; }
+  .contact .cta { display:inline-block; border:1px solid #f4f4f2; padding:16px 48px; font-size:13px; letter-spacing:4px; }
+
+  /* ===== Footer ===== */
+  footer { display:flex; justify-content:space-between; align-items:flex-end; padding:56px 64px; border-top:1px solid #333; font-size:13px; line-height:2; color:#8a8a88; letter-spacing:1px; }
+  footer img { height:52px; }
+  footer .address { text-align:center; }
+  footer .affiliate { letter-spacing:2px; }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 900px) {
+    header { padding:20px 24px; flex-direction:column; gap:20px; }
+    header nav { gap:28px; }
+    .hero { height:520px; }
+    .hero .caption { left:24px; right:24px; bottom:40px; flex-direction:column; align-items:flex-start; gap:16px; }
+    .hero h1 { font-size:28px; letter-spacing:6px; }
+    .about { grid-template-columns:1fr; gap:28px; padding:64px 24px; }
+    .about .lede { font-size:21px; }
+    .projects { padding:64px 24px; }
+    .projects .head { flex-direction:column; gap:8px; margin-bottom:36px; }
+    .projects h2 { font-size:26px; letter-spacing:6px; }
+    .projects .grid { grid-template-columns:1fr; gap:56px; }
+    .card > img { height:300px; }
+    .contact { padding:64px 24px; }
+    footer { flex-direction:column; align-items:center; gap:24px; padding:40px 24px; text-align:center; }
+    #intro button { right:24px; bottom:28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== VIDEO INTRO ===== -->
+<div id="intro" hidden>
+  <video id="introVideo" src="assets/intro.mp4" muted playsinline preload="auto"></video>
+  <button id="introEnter" type="button">ENTER</button>
+</div>
+
+<!-- ===== NAV ===== -->
+<header>
+  <img src="assets/logo.png" alt="Panther Housing Partners">
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#projects">PROJECTS</a>
+    <a class="btn" href="mailto:contact@panthercm.com?subject=General%20Inquiry">CONTACT</a>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <img src="assets/252-water.png" alt="Waterfront residence rendering">
+  <div class="shade"></div>
+  <div class="caption">
+    <h1>WATERFRONT RESIDENCES,<br>BUILT WITHOUT COMPROMISE</h1>
+    <div class="region">SOUTH FLORIDA</div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="about" class="about">
+  <div class="label">THE FIRM</div>
+  <div>
+    <p class="lede">Panther Housing Partners develops new construction waterfront homes in South Florida — ground-up residences designed for the way the coast is lived in today.</p>
+    <p class="sub">An affiliate of <a href="https://panthercm.com">Panther Capital Management</a>, based in Miami Beach.</p>
+  </div>
+</div>
+
+<!-- ===== PROJECTS ===== -->
+<div id="projects" class="projects">
+  <div class="head">
+    <h2>CURRENT PROJECTS</h2>
+    <div class="tag">BOCA ISLANDS</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <img src="assets/252-front.png" alt="252 SW 14th Place rendering">
+      <div class="row">
+        <h3>252 SW 14TH PLACE</h3>
+        <span class="status">COMING SOON</span>
+      </div>
+      <p>New construction waterfront home — six bedrooms, five and a half bathrooms, three-car garage.</p>
+      <a class="inquire" href="mailto:contact@panthercm.com?subject=252%20SW%2014th%20Place">INQUIRE →</a>
+    </div>
+    <div class="card">
+      <img src="assets/1175-front.png" alt="1175 SW 4th Avenue rendering"
+           onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent('&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 16 11&quot;&gt;&lt;rect width=&quot;16&quot; height=&quot;11&quot; fill=&quot;%23242424&quot;/&gt;&lt;text x=&quot;8&quot; y=&quot;5.7&quot; font-family=&quot;sans-serif&quot; font-size=&quot;0.55&quot; letter-spacing=&quot;0.18&quot; fill=&quot;%238a8a88&quot; text-anchor=&quot;middle&quot;&gt;RENDERING COMING SOON&lt;/text&gt;&lt;/svg&gt;')">
+      <div class="row">
+        <h3>1175 SW 4TH AVENUE</h3>
+        <span class="status">COMING SOON</span>
+      </div>
+      <p>New construction waterfront home — seven bedrooms, six and a half bathrooms, three-car garage.</p>
+      <a class="inquire" href="mailto:contact@panthercm.com?subject=1175%20SW%204th%20Avenue">INQUIRE →</a>
+    </div>
+  </div>
+  <p class="legal">All images and designs depicted herein are artist's conceptual renderings, based upon preliminary development plans and subject to change without notice. Not to scale; shown solely for illustrative purposes.</p>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div class="contact">
+  <h2>INQUIRIES</h2>
+  <p>For availability and project information.</p>
+  <a class="cta" href="mailto:contact@panthercm.com?subject=General%20Inquiry">CONTACT US</a>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <img src="assets/logo.png" alt="Panther Housing Partners">
+  <div class="address">1000 5th Street, Suite 200-O4<br>Miami Beach, Florida 33139</div>
+  <a class="affiliate" href="https://panthercm.com">PANTHER CAPITAL MANAGEMENT →</a>
+</footer>
+
+<script>
+(function () {
+  var intro = document.getElementById('intro');
+  var video = document.getElementById('introVideo');
+  var enter = document.getElementById('introEnter');
+  var fading = false, ended = false;
+  var safetyT, capT, fadeT, retryI;
+
+  function cleanup() {
+    clearTimeout(safetyT); clearTimeout(capT); clearInterval(retryI);
+    document.removeEventListener('pointerdown', tryPlay);
+  }
+
+  function endIntro() {
+    if (ended || fading) return;
+    fading = true;
+    intro.classList.add('fading');
+    cleanup();
+    fadeT = setTimeout(function () {
+      ended = true;
+      intro.hidden = true;
+      video.pause();
+    }, 1200);
+  }
+
+  function tryPlay() {
+    if (ended || fading) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    if (video.paused) video.play().catch(function () {});
+  }
+
+  // Skip the intro entirely if the video asset is missing or unplayable.
+  video.addEventListener('error', function () { intro.hidden = true; ended = true; cleanup(); });
+
+  video.addEventListener('ended', endIntro);
+  enter.addEventListener('click', endIntro);
+
+  intro.hidden = false;
+  tryPlay();
+
+  // ensure autoplay actually starts: retry until playing
+  retryI = setInterval(function () {
+    if (video.error) return;
+    if (!video.paused) { clearInterval(retryI); return; }
+    tryPlay();
+  }, 300);
+
+  // last-resort gesture unlock
+  document.addEventListener('pointerdown', tryPlay);
+
+  // if autoplay is genuinely blocked, don't sit on a dark frame
+  safetyT = setTimeout(function () {
+    if (video.paused || video.currentTime === 0) endIntro();
+  }, 3000);
+
+  // absolute cap (video is ~5.5s)
+  capT = setTimeout(endIntro, 9000);
+})();
+</script>
+
+</body>
+</html>
