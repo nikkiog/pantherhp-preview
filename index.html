@@ -30,9 +30,25 @@
 
   /* ===== Nav ===== */
   header { display:flex; align-items:center; justify-content:space-between; padding:28px 64px; }
-  header img { height:64px; }
+  header .logo { height:64px; }
   header nav { display:flex; gap:44px; align-items:center; font-size:13px; letter-spacing:3px; color:#cfcfcd; }
   header nav .btn { border:1px solid #5a5a58; padding:10px 22px; }
+  #menuToggle { display:none; background:none; border:none; cursor:pointer; padding:12px; flex-direction:column; gap:6px; }
+  #menuToggle span { display:block; width:24px; height:1.5px; background:#f4f4f2; }
+
+  /* ===== Mobile overlay menu ===== */
+  #menu {
+    position:fixed; inset:0; z-index:90; background:rgba(20,20,20,.97);
+    display:none; flex-direction:column; align-items:center; justify-content:center;
+    gap:44px; font-size:16px; letter-spacing:5px; color:#f4f4f2;
+  }
+  #menu.open { display:flex; }
+  #menu .close {
+    position:absolute; top:24px; right:24px; background:none; border:none;
+    color:#f4f4f2; font-size:26px; font-weight:200; cursor:pointer; padding:12px;
+    font-family:'Poppins',sans-serif;
+  }
+  #menu .btn { border:1px solid #5a5a58; padding:14px 32px; }
 
   /* ===== Hero ===== */
   .hero { position:relative; height:680px; }
@@ -76,23 +92,49 @@
   footer .address { text-align:center; }
   footer .affiliate { letter-spacing:2px; }
 
-  /* ===== Mobile ===== */
+  /* ===== Mobile build (Panther Home Mobile.dc.html) ===== */
   @media (max-width: 900px) {
-    header { padding:20px 24px; flex-direction:column; gap:20px; }
-    header nav { gap:28px; }
-    .hero { height:520px; }
-    .hero .caption { left:24px; right:24px; bottom:40px; flex-direction:column; align-items:flex-start; gap:16px; }
-    .hero h1 { font-size:28px; letter-spacing:6px; }
-    .about { grid-template-columns:1fr; gap:28px; padding:64px 24px; }
-    .about .lede { font-size:21px; }
-    .projects { padding:64px 24px; }
-    .projects .head { flex-direction:column; gap:8px; margin-bottom:36px; }
-    .projects h2 { font-size:26px; letter-spacing:6px; }
-    .projects .grid { grid-template-columns:1fr; gap:56px; }
-    .card > img { height:300px; }
-    .contact { padding:64px 24px; }
-    footer { flex-direction:column; align-items:center; gap:24px; padding:40px 24px; text-align:center; }
-    #intro button { right:24px; bottom:28px; }
+    .page { max-width:430px; margin:0 auto; }
+
+    #intro button { right:auto; left:50%; transform:translateX(-50%); bottom:44px; padding:14px 34px; }
+
+    header { padding:18px 20px; }
+    header .logo { height:46px; }
+    header nav { display:none; }
+    #menuToggle { display:flex; }
+
+    .hero { height:560px; }
+    .hero .caption { left:20px; right:20px; bottom:36px; flex-direction:column-reverse; align-items:flex-start; justify-content:flex-end; gap:14px; }
+    .hero h1 { font-size:27px; letter-spacing:5px; line-height:1.45; }
+    .hero h1 br { display:none; }
+    .hero .region { font-size:11px; padding-bottom:0; }
+
+    .about { display:flex; flex-direction:column; gap:24px; padding:72px 20px; }
+    .about .label { font-size:11px; }
+    .about .lede { font-size:19px; line-height:1.75; }
+    .about .sub { margin:0; font-size:14px; }
+
+    .projects { padding:72px 20px; display:flex; flex-direction:column; gap:56px; }
+    .projects .head { flex-direction:column; gap:10px; margin-bottom:0; align-items:flex-start; }
+    .projects h2 { font-size:23px; letter-spacing:6px; }
+    .projects .head .tag { font-size:11px; }
+    .projects .grid { display:flex; flex-direction:column; gap:56px; }
+    .card { gap:18px; }
+    .card > img { height:280px; }
+    .card .row { gap:14px; }
+    .card h3 { font-size:17px; letter-spacing:3px; }
+    .card .status { font-size:10px; letter-spacing:2px; white-space:nowrap; }
+    .card p { font-size:14px; }
+    .card .inquire { font-size:12px; padding:8px 0 4px; }
+    .projects .legal { margin:0; font-size:11px; }
+
+    .contact { padding:72px 20px; }
+    .contact h2 { margin:0 0 16px; font-size:22px; letter-spacing:6px; }
+    .contact p { margin:0 0 30px; font-size:14px; }
+    .contact .cta { padding:15px 44px; font-size:12px; }
+
+    footer { flex-direction:column; align-items:center; gap:22px; padding:56px 20px; font-size:12px; text-align:center; }
+    footer img { height:44px; }
   }
 </style>
 </head>
@@ -104,14 +146,28 @@
   <button id="introEnter" type="button">ENTER</button>
 </div>
 
+<!-- ===== MOBILE MENU ===== -->
+<div id="menu">
+  <button class="close" type="button" aria-label="Close menu">&times;</button>
+  <a href="#about">ABOUT</a>
+  <a href="#projects">PROJECTS</a>
+  <a class="btn" href="mailto:contact@panthercm.com?subject=General%20Inquiry">CONTACT</a>
+</div>
+
+<div class="page">
+
 <!-- ===== NAV ===== -->
 <header>
-  <img src="assets/logo.png" alt="Panther Housing Partners">
+  <img class="logo" src="assets/logo.png" alt="Panther Housing Partners">
   <nav>
     <a href="#about">ABOUT</a>
     <a href="#projects">PROJECTS</a>
     <a class="btn" href="mailto:contact@panthercm.com?subject=General%20Inquiry">CONTACT</a>
   </nav>
+  <button id="menuToggle" type="button" aria-label="Menu">
+    <span></span>
+    <span></span>
+  </button>
 </header>
 
 <!-- ===== HERO ===== -->
@@ -119,7 +175,7 @@
   <img src="assets/252-water.png" alt="Waterfront residence rendering">
   <div class="shade"></div>
   <div class="caption">
-    <h1>WATERFRONT RESIDENCES,<br>BUILT WITHOUT COMPROMISE</h1>
+    <h1>WATERFRONT RESIDENCES, <br>BUILT WITHOUT COMPROMISE</h1>
     <div class="region">SOUTH FLORIDA</div>
   </div>
 </div>
@@ -150,8 +206,7 @@
       <a class="inquire" href="mailto:contact@panthercm.com?subject=252%20SW%2014th%20Place">INQUIRE →</a>
     </div>
     <div class="card">
-      <img src="assets/1175-front.png" alt="1175 SW 4th Avenue rendering"
-           onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent('&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 16 11&quot;&gt;&lt;rect width=&quot;16&quot; height=&quot;11&quot; fill=&quot;%23242424&quot;/&gt;&lt;text x=&quot;8&quot; y=&quot;5.7&quot; font-family=&quot;sans-serif&quot; font-size=&quot;0.55&quot; letter-spacing=&quot;0.18&quot; fill=&quot;%238a8a88&quot; text-anchor=&quot;middle&quot;&gt;RENDERING COMING SOON&lt;/text&gt;&lt;/svg&gt;')">
+      <img src="assets/1175-front.png" alt="1175 SW 4th Avenue rendering">
       <div class="row">
         <h3>1175 SW 4TH AVENUE</h3>
         <span class="status">COMING SOON</span>
@@ -176,6 +231,8 @@
   <div class="address">1000 5th Street, Suite 200-O4<br>Miami Beach, Florida 33139</div>
   <a class="affiliate" href="https://panthercm.com">PANTHER CAPITAL MANAGEMENT →</a>
 </footer>
+
+</div>
 
 <script>
 (function () {
@@ -235,6 +292,14 @@
 
   // absolute cap (video is ~5.5s)
   capT = setTimeout(endIntro, 9000);
+
+  // ===== Mobile menu =====
+  var menu = document.getElementById('menu');
+  var toggle = document.getElementById('menuToggle');
+  toggle.addEventListener('click', function () { menu.classList.toggle('open'); });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a') || e.target.closest('.close')) menu.classList.remove('open');
+  });
 })();
 </script>
 
